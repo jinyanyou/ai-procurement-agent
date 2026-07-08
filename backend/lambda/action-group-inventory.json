@@ -1,0 +1,38 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Inventory Check API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/inventory/check": {
+      "post": {
+        "summary": "재고 조회",
+        "description": "부품 ID로 재고를 조회하고 안전재고 미달 여부를 확인합니다",
+        "operationId": "checkInventory",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "partId": {
+                    "type": "string",
+                    "description": "부품 ID (예: ECAP-2516)"
+                  }
+                },
+                "required": ["partId"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "재고 조회 성공"
+          }
+        }
+      }
+    }
+  }
+}

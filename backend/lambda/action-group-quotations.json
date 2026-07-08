@@ -1,0 +1,42 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Quotations Compare API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/quotations/compare": {
+      "post": {
+        "summary": "견적 비교",
+        "description": "여러 공급사의 견적을 비교하고 최적의 공급사를 추천합니다",
+        "operationId": "compareQuotations",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "partId": {
+                    "type": "string",
+                    "description": "부품 ID (예: ECAP-2516)"
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "description": "발주 수량"
+                  }
+                },
+                "required": ["partId"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "견적 비교 성공"
+          }
+        }
+      }
+    }
+  }
+}

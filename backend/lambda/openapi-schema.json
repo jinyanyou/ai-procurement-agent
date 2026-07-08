@@ -1,0 +1,175 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Procurement Agent API",
+    "version": "1.0.0",
+    "description": "부품 재고 발주 Agent API"
+  },
+  "paths": {
+    "/inventory/check": {
+      "post": {
+        "summary": "재고 조회",
+        "description": "부품 ID로 재고를 조회하고 안전재고 미달 여부를 확인합니다",
+        "operationId": "checkInventory",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "partId": {
+                    "type": "string",
+                    "description": "부품 ID (예: ECAP-2516, IC-ATmega328P)"
+                  }
+                },
+                "required": ["partId"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "재고 조회 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "partId": {"type": "string"},
+                    "partName": {"type": "string"},
+                    "spec": {"type": "string"},
+                    "currentQuantity": {"type": "integer"},
+                    "safetyStock": {"type": "integer"},
+                    "shortage": {"type": "integer"},
+                    "monthlyUsage": {"type": "integer"},
+                    "daysUntilEmpty": {"type": "integer"},
+                    "location": {"type": "string"},
+                    "unitPrice": {"type": "number"},
+                    "needsOrder": {"type": "boolean"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/quotations/compare": {
+      "post": {
+        "summary": "견적 비교",
+        "description": "여러 공급사의 견적을 비교하고 최적의 공급사를 추천합니다",
+        "operationId": "compareQuotations",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "partId": {
+                    "type": "string",
+                    "description": "부품 ID"
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "description": "발주 수량"
+                  }
+                },
+                "required": ["partId"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "견적 비교 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "partId": {"type": "string"},
+                    "suppliers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "supplierId": {"type": "string"},
+                          "name": {"type": "string"},
+                          "pricePerUnit": {"type": "number"},
+                          "leadTimeDays": {"type": "integer"},
+                          "minOrderQty": {"type": "integer"},
+                          "totalPrice": {"type": "number"},
+                          "score": {"type": "number"}
+                        }
+                      }
+                    },
+                    "recommended": {"type": "object"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/orders/create": {
+      "post": {
+        "summary": "발주 생성",
+        "description": "선택한 공급사로 발주를 생성합니다",
+        "operationId": "createOrder",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "partId": {
+                    "type": "string",
+                    "description": "부품 ID"
+                  },
+                  "supplierId": {
+                    "type": "string",
+                    "description": "공급사 ID"
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "description": "발주 수량"
+                  }
+                },
+                "required": ["partId", "supplierId", "quantity"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "발주 생성 성공",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "orderId": {"type": "string"},
+                    "partId": {"type": "string"},
+                    "partName": {"type": "string"},
+                    "supplierId": {"type": "string"},
+                    "supplierName": {"type": "string"},
+                    "quantity": {"type": "integer"},
+                    "unitPrice": {"type": "number"},
+                    "totalAmount": {"type": "number"},
+                    "status": {"type": "string"},
+                    "approvalRequired": {"type": "boolean"},
+                    "expectedDeliveryDate": {"type": "string"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
