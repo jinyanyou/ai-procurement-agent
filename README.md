@@ -37,6 +37,12 @@ An intelligent chatbot system that automates the entire procurement process from
 
 ## 🏗️ Architecture
 
+### System Architecture Diagram
+
+![Architecture Diagram](다이어그램/agent.drawio.png)
+
+### Architecture Overview
+
 ```
 ┌─────────────┐
 │   Users     │
