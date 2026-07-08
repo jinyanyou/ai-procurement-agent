@@ -71,3 +71,8 @@ frontend/.env
 # Deployment information
 DEPLOYMENT_INFO.md
 최종_링크_정보.md
+
+# Backup files (keep locally, don't commit)
+*.backup
+.env.backup
+aws-config.js.backup
