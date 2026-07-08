@@ -7,6 +7,8 @@
 [![React](https://img.shields.io/badge/React-18.3.1-61DAFB?logo=react)](https://react.dev/)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python)](https://www.python.org/)
 
+📖 **[한국어 문서 보기 (Korean)](README_KR.md)**
+
 ## 📖 Overview
 
 An intelligent chatbot system that automates the entire procurement process from inventory checking to order approval. Using natural language processing powered by Amazon Bedrock Claude, users can manage inventory, compare quotations, create orders, and handle approvals through a conversational interface.
@@ -266,11 +268,12 @@ ai-procurement-agent/
 
 ## 📝 Documentation
 
-- **README.md** (Korean) - Detailed project documentation
-- **PROJECT_DOCUMENTATION.md** - Complete system documentation
-- **COGNITO_SETUP.md** - Cognito integration guide
-- **개발가이드.md** - Development guide (Korean)
-- **실행가이드.md** - Execution guide (Korean)
+- **[README_KR.md](README_KR.md)** - Korean documentation (한국어 문서)
+- **[docs/README.md](docs/README.md)** - Documentation index
+- **[docs/PROJECT_DOCUMENTATION.md](docs/PROJECT_DOCUMENTATION.md)** - Complete system documentation
+- **[docs/COGNITO_SETUP.md](docs/COGNITO_SETUP.md)** - Cognito integration guide
+- **[docs/개발가이드.md](docs/개발가이드.md)** - Development guide (Korean)
+- **[docs/실행가이드.md](docs/실행가이드.md)** - Execution guide (Korean)
 
 ---
 
